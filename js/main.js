@@ -596,6 +596,99 @@ function openGuide(kind, title) {
       )}</ul></div></div><img src="${image(img)}" alt="${name}"></div><div class="detail-columns"><div class="detail-box"><span class="eyebrow">PRACTICAL LEARNING</span><h2></h2><ol class="detail-steps">${steps.map((s) => `<li>${s}</li>`).join("")}</ol></div><div class="detail-box"><span class="eyebrow">REMEMBER</span><h2>Good practice</h2><p>${kind === "care" ? "Always read and follow the garment care label. Choose gentle methods when you are unsure." : "Prepare your materials, work carefully, follow safety guidance, and review your work before finishing."}</p><p>Use the guide as a starting point and follow equipment or product instructions when applicable.</p></div></div>${reading}${["tools", "care"].includes(kind) ? video : ""}<button class="back-btn" id="detailBackBottom"> Back </button></div>`;
   $("#detailBack").onclick = closeGuide;
   $("#detailBackBottom").onclick = closeGuide;
+
+  // Show the measurement converter only in the Measuring Tape learning guide.
+  if (kind === "tools" && name === "Measuring tape") {
+    const converter = `
+      <section class="detail-box measurement-converter" aria-labelledby="measurementConverterTitle">
+        <span class="eyebrow">INTERACTIVE LEARNING TOOL</span>
+        <h2 id="measurementConverterTitle">Measurements Converter</h2>
+        <p>Convert common sewing and body measurements between metric and imperial units.</p>
+        <div class="converter-fields">
+          <label class="converter-field" for="measurementValue">
+            <span>Measurement</span>
+            <input id="measurementValue" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter a value" value="100">
+          </label>
+          <label class="converter-field" for="measurementFrom">
+            <span>From</span>
+            <select id="measurementFrom">
+              <option value="cm" selected>Centimeters (cm)</option>
+              <option value="in">Inches (in)</option>
+              <option value="m">Meters (m)</option>
+              <option value="mm">Millimeters (mm)</option>
+            </select>
+          </label>
+          <button type="button" class="converter-swap" id="measurementSwap" aria-label="Swap measurement units" title="Swap units">⇄</button>
+          <label class="converter-field" for="measurementTo">
+            <span>To</span>
+            <select id="measurementTo">
+              <option value="in" selected>Inches (in)</option>
+              <option value="cm">Centimeters (cm)</option>
+              <option value="m">Meters (m)</option>
+              <option value="mm">Millimeters (mm)</option>
+            </select>
+          </label>
+        </div>
+        <div class="converter-result" aria-live="polite">
+          <span>Converted measurement</span>
+          <output id="measurementResult">39.3701 in</output>
+          <small id="measurementFormula">100 cm = 39.3701 in</small>
+        </div>
+        <div class="converter-actions">
+          <button type="button" class="button primary" id="measurementClear">Clear measurement</button>
+        </div>
+        <div class="converter-reference">
+          <strong>Quick reference for sewing</strong>
+          <ul>
+            <li>1 inch = 2.54 centimeters</li>
+            <li>1 meter = 100 centimeters</li>
+            <li>1 centimeter = 10 millimeters</li>
+          </ul>
+        </div>
+      </section>`;
+    const detailShell = $("#detailView .detail-shell");
+    const videoSection = detailShell.querySelector(".video-learning");
+    if (videoSection) videoSection.insertAdjacentHTML("beforebegin", converter);
+    else detailShell.querySelector(".back-btn:last-of-type")?.insertAdjacentHTML("beforebegin", converter);
+
+    const valueInput = $("#measurementValue");
+    const fromSelect = $("#measurementFrom");
+    const toSelect = $("#measurementTo");
+    const resultOutput = $("#measurementResult");
+    const formulaOutput = $("#measurementFormula");
+    const unitNames = { cm: "cm", in: "in", m: "m", mm: "mm" };
+    const toMeters = { cm: 0.01, in: 0.0254, m: 1, mm: 0.001 };
+    const formatMeasurement = (number) => Number(number.toFixed(4)).toString();
+
+    const updateMeasurement = () => {
+      const raw = valueInput.value.trim();
+      if (raw === "" || !Number.isFinite(Number(raw)) || Number(raw) < 0) {
+        resultOutput.textContent = "—";
+        formulaOutput.textContent = "Enter a valid measurement to convert.";
+        return;
+      }
+      const value = Number(raw);
+      const converted = value * toMeters[fromSelect.value] / toMeters[toSelect.value];
+      resultOutput.textContent = `${formatMeasurement(converted)} ${unitNames[toSelect.value]}`;
+      formulaOutput.textContent = `${formatMeasurement(value)} ${unitNames[fromSelect.value]} = ${formatMeasurement(converted)} ${unitNames[toSelect.value]}`;
+    };
+    valueInput.addEventListener("input", updateMeasurement);
+    fromSelect.addEventListener("change", updateMeasurement);
+    toSelect.addEventListener("change", updateMeasurement);
+    $("#measurementSwap").addEventListener("click", () => {
+      const previousFrom = fromSelect.value;
+      fromSelect.value = toSelect.value;
+      toSelect.value = previousFrom;
+      updateMeasurement();
+    });
+    $("#measurementClear").addEventListener("click", () => {
+      valueInput.value = "";
+      updateMeasurement();
+      valueInput.focus();
+    });
+    updateMeasurement();
+  }
+
   window.scrollTo(0, 0);
 }
 function closeGuide() {

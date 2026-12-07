@@ -1,0 +1,27 @@
+ClothWeb - Measurements Converter update
+
+The Measurements Converter is integrated into:
+Sewing Tools & Equipment > Measuring Tape > Measurements Converter
+
+Supported units:
+- Centimeters (cm)
+- Inches (in)
+- Meters (m)
+- Millimeters (mm)
+
+Features:
+- Live conversion while typing or changing units
+- Swap source and target units
+- Clear measurement
+- Quick sewing measurement references
+- Works locally in the browser; no database or API required
+
+Files updated:
+- js/main.js: converter interface and conversion logic
+- css/styles.css: responsive converter styling
+
+To use:
+1. Extract this ZIP.
+2. Open the project folder in VS Code.
+3. Open index.html with Live Server or upload the complete folder to your web host.
+4. Open Sewing Tools & Equipment, select Measuring Tape, and scroll to the converter.
