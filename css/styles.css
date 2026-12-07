@@ -7,7 +7,7 @@
   --green: #48a048;
   --sage: #379e48;
   --line: #4f815e;
-  --orange: #bd784f;
+  --orange: #ef5c07;
   --shadow: 0 18px 55px #f5f5f512;
   --radius: 5px;
 }
@@ -1245,7 +1245,7 @@ body.guide-open {
 .tile:hover,
 .guide-card:hover,
 .team-card:hover {
-  transform: translateY(-35px);
+  transform: translateY(-30px);
   box-shadow: 0 18px 38px #2430211c;
 }
 .button:hover {
