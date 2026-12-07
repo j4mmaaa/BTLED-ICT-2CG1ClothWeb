@@ -2200,3 +2200,123 @@ body:not(.dark-mode) .brand-name {
     min-height: 210px;
   }
 }
+
+
+/* About page: ZPPSU VGMO - open layout with a simple accent line */
+.zppsu-vgmo {
+  margin: 34px 0 30px;
+  padding: 0 4px;
+  color: var(--ink);
+}
+.vgmo-heading {
+  margin-bottom: 22px;
+}
+.vgmo-heading h2 {
+  margin: 6px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 3vw, 34px);
+}
+.vgmo-item {
+  margin: 0 0 22px;
+  padding: 2px 0 2px 18px;
+  border-left: 3px solid var(--accent, #4c9b50);
+}
+.vgmo-item h3 {
+  margin: 0 0 7px;
+  font-size: 17px;
+  color: var(--ink);
+}
+.vgmo-item p,
+.vgmo-item li {
+  color: var(--muted);
+  line-height: 1.7;
+}
+.vgmo-item p { margin: 0; }
+.vgmo-objectives ol {
+  margin: 0;
+  padding-left: 21px;
+}
+.vgmo-objectives li { margin: 0 0 8px; }
+
+
+/* External design websites in the Design Activity side panel */
+.design-tools-panel {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 18px;
+  align-self: stretch;
+}
+.design-tools-panel > h2 {
+  margin: 5px 0 9px;
+  font: 700 27px "Playfair Display", Georgia, serif;
+}
+.design-tools-panel > p {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.design-tool-list {
+  display: grid;
+  gap: 13px;
+  margin-top: 18px;
+}
+.design-tool-card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--bg, transparent);
+}
+.design-tool-logo {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  font: 800 24px "Playfair Display", Georgia, serif;
+  color: #fff;
+  box-shadow: 0 5px 14px #0002;
+}
+.nastix-logo { background: linear-gradient(135deg, #293d2d, #6b9b4d); }
+.kopitiam-logo { background: linear-gradient(135deg, #9b5b35, #d89b55); }
+.pixrin-logo { background: linear-gradient(135deg, #4859a8, #7c91db); }
+.design-tool-info { min-width: 0; }
+.design-tool-info h3 {
+  margin: 1px 0 4px;
+  font: 700 17px "Playfair Display", Georgia, serif;
+}
+.design-tool-info p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.design-tool-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  padding: 9px 12px;
+  text-decoration: none;
+}
+.design-tool-note {
+  margin-top: 15px;
+  font-size: 10px !important;
+}
+.remove-image-button {
+  display: block;
+  margin: 8px auto 14px;
+  font-size: 11px;
+}
+.remove-image-button[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .design-tools-panel { padding: 18px; }
+  .design-tool-card { grid-template-columns: 42px minmax(0, 1fr); padding: 11px; }
+  .design-tool-logo { width: 40px; height: 40px; }
+  .design-tool-button { white-space: normal; text-align: center; }
+}

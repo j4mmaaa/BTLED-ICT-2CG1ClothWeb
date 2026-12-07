@@ -371,6 +371,38 @@
               Export saved work as CSV
             </button>
           </div>
+          <aside class="design-tools-panel" aria-label="External online design tools">
+            <span class="eyebrow">DESIGN ONLINE</span>
+            <h2>Try a design tool</h2>
+            <p>Open a design website in a new tab. When your design is finished, download it as a PNG or JPG image and upload it to ClothWeb using <strong>Submit your design</strong>.</p>
+            <div class="design-tool-list">
+              <article class="design-tool-card">
+                <div class="design-tool-logo nastix-logo" aria-hidden="true">N</div>
+                <div class="design-tool-info">
+                  <h3>NASTIX Design</h3>
+                  <p>Make clothing sketches and explore garment styles, details, and fabrics.</p>
+                  <a class="button primary design-tool-button" href="https://nastix-design.com/" target="_blank" rel="noopener noreferrer">Open Design Website ↗</a>
+                </div>
+              </article>
+              <article class="design-tool-card">
+                <div class="design-tool-logo kopitiam-logo" aria-hidden="true">K</div>
+                <div class="design-tool-info">
+                  <h3>Kopitiam Design Editor</h3>
+                  <p>Create graphics with text, shapes, templates, and your own photos. It says designs stay on your device.</p>
+                  <a class="button primary design-tool-button" href="https://kopitiam.io/design/editor" target="_blank" rel="noopener noreferrer">Open Design Website ↗</a>
+                </div>
+              </article>
+              <article class="design-tool-card">
+                <div class="design-tool-logo pixrin-logo" aria-hidden="true">P</div>
+                <div class="design-tool-info">
+                  <h3>Pixrin</h3>
+                  <p>Edit photos and create designs with templates. It says photos are processed locally in your browser.</p>
+                  <a class="button primary design-tool-button" href="https://www.pixrin.com/" target="_blank" rel="noopener noreferrer">Open Design Website ↗</a>
+                </div>
+              </article>
+            </div>
+            <p class="design-tool-note">These are external websites, not part of ClothWeb. Check each site's terms and privacy information before using it.</p>
+          </aside>
         </div>
         <div class="content-panel saved-panel">
           <div class="panel-heading">
@@ -397,6 +429,42 @@
             <img src="images/zppsu-logo.png" alt="Zamboanga Peninsula Polytechnic State University seal">
             <div><span class="eyebrow">OUR INSTITUTION</span><h2>Zamboanga Peninsula Polytechnic State University</h2><p>R.T. Lim Boulevard, Baliwasan, Zamboanga City, 7000, Philippines</p></div>
           </div>
+        </section>
+
+        <section class="zppsu-vgmo" aria-labelledby="zppsuVgmoTitle">
+          <div class="vgmo-heading">
+            <span class="eyebrow">ZAMBOANGA PENINSULA POLYTECHNIC STATE UNIVERSITY</span>
+            <h2 id="zppsuVgmoTitle">University Vision, Mission, Goals and Objectives</h2>
+          </div>
+
+          <article class="vgmo-item">
+            <h3>Vision</h3>
+            <p>A world-class polytechnic university.</p>
+          </article>
+
+          <article class="vgmo-item">
+            <h3>Mission</h3>
+            <p>Produce globally competent human capital and research innovations for quality lives.</p>
+          </article>
+
+          <article class="vgmo-item">
+            <h3>Goal</h3>
+            <p>Develop and sustain the cultures of innovation, collaboration, responsiveness, and excellence.</p>
+          </article>
+
+          <article class="vgmo-item vgmo-objectives">
+            <h3>Objectives</h3>
+            <ol>
+              <li>Pursue active engagements in research and developments for new products and technologies.</li>
+              <li>Create new technologies for utilization by industries, for economic productivity and transformation of lives and communities.</li>
+              <li>Establish a strong network of private-public–industry–academe partnerships.</li>
+              <li>Develop and strengthen digital and micro-credential education.</li>
+              <li>Develop highly engaged employees and students with a gender-lens perspective responsive to the changing needs of time.</li>
+              <li>Embrace future-proof education for globally competent professionals.</li>
+              <li>Deliver industry-prescribed and job-market-attuned academic programs.</li>
+              <li>Integrate resiliency and sustainability into the curricular programs and organizational operations.</li>
+            </ol>
+          </article>
         </section>
 
         <section class="reference-panel" aria-labelledby="referencesTitle">
@@ -560,7 +628,7 @@
             >Upload design photo *<input
               id="designImage"
               type="file"
-              accept="image/png,image/jpeg,image/webp"
+              accept="image/png,image/jpeg,.jpg,.jpeg,.png"
               required
             /><small
               >JPG, PNG, or WEBP. Maximum 12 MB. Images are compressed before upload to Google Drive.</small
@@ -572,6 +640,7 @@
             alt="Design preview"
             hidden
           />
+          <button id="removeDesignImage" class="button secondary remove-image-button" type="button" hidden>Remove photo / Choose another</button>
           <p id="submissionStatus" class="status" aria-live="polite"></p>
           <button class="button primary" type="submit">Save my design</button>
         </form>

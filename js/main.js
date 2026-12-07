@@ -1304,6 +1304,7 @@ $("#designImage").onchange = async (e) => {
   const f = e.target.files[0];
   imageData = "";
   $("#imagePreview").hidden = true;
+  $("#removeDesignImage").hidden = true;
   if (!f) return;
   if (f.size > 12 * 1024 * 1024) {
     $("#submissionStatus").textContent = "Image exceeds 12 MB.";
@@ -1328,11 +1329,21 @@ $("#designImage").onchange = async (e) => {
     imageData = c.toDataURL("image/jpeg", 0.72);
     $("#imagePreview").src = imageData;
     $("#imagePreview").hidden = false;
-    $("#submissionStatus").textContent = "Image ready to save.";
+    $("#removeDesignImage").hidden = false;
+    $("#submissionStatus").textContent = "Image ready to save. You can remove it or choose another photo.";
   } catch {
     $("#submissionStatus").textContent = "Could not read this image.";
   }
 };
+$("#removeDesignImage").onclick = () => {
+  imageData = "";
+  $("#designImage").value = "";
+  $("#imagePreview").src = "";
+  $("#imagePreview").hidden = true;
+  $("#removeDesignImage").hidden = true;
+  $("#submissionStatus").textContent = "Photo removed. You can choose a different PNG or JPG image.";
+};
+
 $("#submissionForm").onsubmit = async (e) => {
   e.preventDefault();
   if (!imageData) {
@@ -1384,6 +1395,7 @@ $("#submissionForm").onsubmit = async (e) => {
     e.target.reset();
     imageData = "";
     $("#imagePreview").hidden = true;
+    $("#removeDesignImage").hidden = true;
     setTimeout(() => {
       $("#submissionModal").classList.remove("open");
       $("#submissionModal").setAttribute("aria-hidden", "true");
